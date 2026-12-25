@@ -12,7 +12,7 @@ import {
 import {HomeScreen} from './components/HomeScreen';
 import {HistoryScreen} from './components/HistoryScreen';
 import {SettingsScreen} from './components/SettingsScreen';
-import {MoonflowBridge} from './services/nativeBridge';
+import {WhisprGoBridge} from './services/nativeBridge';
 import {DARK_PALETTE, LIGHT_PALETTE} from './theme';
 import {MOONSHINE_MODELS, type AppSettings, type AppSnapshot, type ModelTierId} from './types';
 
@@ -26,11 +26,11 @@ const FALLBACK_SNAPSHOT: AppSnapshot = {
   settings: {
     selectedModel: 'small',
     cleanupEnabled: true,
-    cleanupWorkerUrl: 'https://moonflow-cleanup.shimonkolodny.workers.dev',
+    cleanupWorkerUrl: 'https://whisprgo-cleanup.shimonkolodny.workers.dev',
     cleanupApiKey: '',
     cleanupTone: 'neutral',
     triggerMode: 'hold',
-    dictionary: ['Moonflow', 'Moonshine', 'Cloudflare'],
+    dictionary: ['WhisprGo', 'Moonshine', 'Cloudflare'],
     theme: 'system',
   },
   models: MOONSHINE_MODELS.map(m => ({
@@ -48,13 +48,13 @@ export const App: React.FC = () => {
   const [snapshot, setSnapshot] = useState<AppSnapshot>(FALLBACK_SNAPSHOT);
 
   const refresh = async () => {
-    const next = await MoonflowBridge.getSnapshot();
+    const next = await WhisprGoBridge.getSnapshot();
     if (next) setSnapshot(next);
   };
 
   useEffect(() => {
     refresh();
-    const unsub = MoonflowBridge.subscribe(next => setSnapshot(next));
+    const unsub = WhisprGoBridge.subscribe(next => setSnapshot(next));
     const appSub = AppState.addEventListener('change', state => {
       if (state === 'active') refresh();
     });
@@ -70,25 +70,25 @@ export const App: React.FC = () => {
   const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
 
   const handleUpdateSettings = async (patch: Partial<AppSettings>) => {
-    const next = await MoonflowBridge.updateSettings(patch);
+    const next = await WhisprGoBridge.updateSettings(patch);
     if (next) setSnapshot(next);
   };
 
   const handleSelectModel = async (id: ModelTierId) => {
-    const next = await MoonflowBridge.selectModel(id);
+    const next = await WhisprGoBridge.selectModel(id);
     if (next) setSnapshot(next);
   };
 
   const handleDeleteModel = async (id: ModelTierId) => {
-    const next = await MoonflowBridge.deleteModel(id);
+    const next = await WhisprGoBridge.deleteModel(id);
     if (next) setSnapshot(next);
   };
 
   const handleToggleOverlay = async () => {
     if (snapshot.overlayRunning) {
-      await MoonflowBridge.stopOverlay();
+      await WhisprGoBridge.stopOverlay();
     } else {
-      await MoonflowBridge.startOverlay();
+      await WhisprGoBridge.startOverlay();
     }
     refresh();
   };
@@ -106,13 +106,13 @@ export const App: React.FC = () => {
             snapshot={snapshot}
             palette={palette}
             onRequestMic={async () => {
-              await MoonflowBridge.requestMicrophonePermission();
+              await WhisprGoBridge.requestMicrophonePermission();
               refresh();
             }}
-            onOpenOverlaySettings={() => MoonflowBridge.openOverlayPermissionSettings()}
-            onOpenAccessibilitySettings={() => MoonflowBridge.openAccessibilitySettings()}
+            onOpenOverlaySettings={() => WhisprGoBridge.openOverlayPermissionSettings()}
+            onOpenAccessibilitySettings={() => WhisprGoBridge.openAccessibilitySettings()}
             onToggleOverlay={handleToggleOverlay}
-            onCopy={text => MoonflowBridge.copyText(text)}
+            onCopy={text => WhisprGoBridge.copyText(text)}
             onOpenSettings={() => setTab('settings')}
           />
         )}
@@ -120,13 +120,13 @@ export const App: React.FC = () => {
           <HistoryScreen
             history={snapshot.history}
             palette={palette}
-            onCopy={text => MoonflowBridge.copyText(text)}
+            onCopy={text => WhisprGoBridge.copyText(text)}
             onDelete={async id => {
-              const next = await MoonflowBridge.deleteHistoryItem(id);
+              const next = await WhisprGoBridge.deleteHistoryItem(id);
               if (next) setSnapshot(next);
             }}
             onClearAll={async () => {
-              const next = await MoonflowBridge.clearHistory();
+              const next = await WhisprGoBridge.clearHistory();
               if (next) setSnapshot(next);
             }}
           />
@@ -136,10 +136,10 @@ export const App: React.FC = () => {
             snapshot={snapshot}
             palette={palette}
             onUpdateSettings={handleUpdateSettings}
-            onDownloadModel={id => MoonflowBridge.downloadModel(id)}
+            onDownloadModel={id => WhisprGoBridge.downloadModel(id)}
             onDeleteModel={handleDeleteModel}
             onSelectModel={handleSelectModel}
-            onTestWorker={(url, apiKey) => MoonflowBridge.testCleanupWorker(url, apiKey)}
+            onTestWorker={(url, apiKey) => WhisprGoBridge.testCleanupWorker(url, apiKey)}
           />
         )}
       </View>

@@ -1,4 +1,4 @@
-# Builds Moonflow for Windows x64 (React WebView2 UI + moonshine_bridge.dll + .NET 8 WPF app)
+# Builds WhisprGo for Windows x64 (React WebView2 UI + moonshine_bridge.dll + .NET 8 WPF app)
 $ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -23,7 +23,7 @@ npm ci
 npm run build
 Pop-Location
 
-Write-Host "Publishing MoonFlow.App (Release x64)..."
-dotnet publish (Join-Path $Root "windows\MoonFlow.App\MoonFlow.App.csproj") -c Release -r win-x64 --self-contained false -o (Join-Path $Root "windows\dist")
+Write-Host "Publishing WhisprGo.App (Release x64)..."
+dotnet publish (Join-Path $Root "windows\WhisprGo.App\WhisprGo.App.csproj") -c Release -r win-x64 --self-contained false -o (Join-Path $Root "windows\dist")
 
-Write-Host "Done! Output: $Root\windows\dist\Moonflow.exe"
+Write-Host "Done! Output: $Root\windows\dist\WhisprGo.exe"

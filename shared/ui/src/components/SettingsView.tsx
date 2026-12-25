@@ -195,7 +195,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 id="worker-url"
                 type="url"
                 className="input"
-                placeholder="https://moonflow-cleanup.your-subdomain.workers.dev"
+                placeholder="https://whisprgo-cleanup.your-subdomain.workers.dev"
                 value={settings.cleanupWorkerUrl}
                 onChange={(e) => onUpdateSettings({ cleanupWorkerUrl: e.target.value })}
               />

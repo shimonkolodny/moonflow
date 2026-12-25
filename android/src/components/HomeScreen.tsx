@@ -79,7 +79,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <View style={styles.header}>
         <View style={styles.brandRow}>
           <View style={[styles.brandDot, {backgroundColor: palette.accent}]} />
-          <Text style={[styles.title, {color: palette.ink}]}>Moonflow</Text>
+          <Text style={[styles.title, {color: palette.ink}]}>WhisprGo</Text>
         </View>
         <Text style={[styles.subtitle, {color: palette.inkMuted}]}>
           Dictate in the background from any app. No live typing — finished text appears after cleanup.

@@ -1,10 +1,10 @@
-# Moonflow
+# WhisprGo
 
 A minimal, user-friendly voice dictation alternative to Wispr Flow for **Windows** and **Android**.
 
-Moonflow runs **[Moonshine v2](https://github.com/moonshine-ai/moonshine-v2)** locally on-device for fast, private transcription, then polishes the finished transcript with a **Cloudflare Worker** running **`@cf/deepseek-ai/deepseek-v4.1-flash-1214`** (thinking off, `reasoning_effort: "none"`).
+WhisprGo runs **[Moonshine v2](https://github.com/moonshine-ai/moonshine-v2)** locally on-device for fast, private transcription, then polishes the finished transcript with a **Cloudflare Worker** running **`@cf/deepseek-ai/deepseek-v4.1-flash-1214`** (thinking off, `reasoning_effort: "none"`).
 
-> **No live writing:** Moonflow listens and transcribes quietly in the background while you speak. Nothing is typed into your app until you stop, the text is cleaned up, and the finished sentence drops cleanly into whatever app you're typing in.
+> **No live writing:** WhisprGo listens and transcribes quietly in the background while you speak. Nothing is typed into your app until you stop, the text is cleaned up, and the finished sentence drops cleanly into whatever app you're typing in.
 
 ```mermaid
 flowchart LR
@@ -34,9 +34,9 @@ Models are downloaded on demand from `https://download.moonshine.ai/model/<model
 
 ## 1. Deploy the Cloudflare Cleanup Worker
 
-> **Live deployment:** `https://moonflow-cleanup.shimonkolodny.workers.dev` (pre-configured as the default URL in both the Windows and Android apps; editable in Settings).
+> **Live deployment:** `https://whisprgo-cleanup.shimonkolodny.workers.dev` (pre-configured as the default URL in both the Windows and Android apps; editable in Settings).
 >
-> **Note:** `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires a **Workers Paid** plan or **prepaid AI Gateway credits**. If your Worker is unreachable or not configured, Moonflow safely falls back to the raw Moonshine v2 transcript.
+> **Note:** `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires a **Workers Paid** plan or **prepaid AI Gateway credits**. If your Worker is unreachable or not configured, WhisprGo safely falls back to the raw Moonshine v2 transcript.
 
 ```bash
 cd worker
@@ -47,7 +47,7 @@ npx cf auth login
 npm run deploy
 ```
 
-Copy your deployed URL (e.g. `https://moonflow-cleanup.<subdomain>.workers.dev`) into **Settings → Cloudflare Worker URL** on Windows and Android.
+Copy your deployed URL (e.g. `https://whisprgo-cleanup.<subdomain>.workers.dev`) into **Settings → Cloudflare Worker URL** on Windows and Android.
 
 To protect the endpoint with a Bearer token:
 
@@ -64,11 +64,11 @@ Requirements: Windows 10/11 x64, .NET 8 SDK, Node.js 22+, CMake, and Visual Stud
 
 ```powershell
 # Downloads Moonshine v2 Windows SDK, compiles moonshine_bridge.dll,
-# builds shared/ui, and publishes windows/dist/Moonflow.exe
+# builds shared/ui, and publishes windows/dist/WhisprGo.exe
 pwsh windows/moonshine-bridge/build.ps1
 ```
 
-Or download the `moonflow-windows-x64` artifact directly from GitHub Actions.
+Or download the `whisprgo-windows-x64` artifact directly from GitHub Actions.
 
 - **Usage:** Hold **`Ctrl + Win`** (or switch to **Tap** mode in Settings) in any app, speak naturally, and release. The floating pill shows recording and polishing states, then inserts the finished text into the active window.
 
@@ -86,7 +86,7 @@ npm run android
 On first launch, follow the minimal 4-item checklist on the **Home** screen:
 1. Allow **Microphone access**
 2. Enable **Floating button** (`Display over other apps`)
-3. Enable **Auto-insert text** (`Accessibility → Moonflow Auto-Insert`)
+3. Enable **Auto-insert text** (`Accessibility → WhisprGo Auto-Insert`)
 4. Download your preferred Moonshine v2 model in **Settings** (`Low`, `Medium`, or `High`)
 
 Tap **Start floating button**, switch to any app, and hold (or tap) the floating pill to dictate.
@@ -101,7 +101,7 @@ npm --prefix worker run typecheck && npm --prefix worker test && npx --prefix wo
 npm --prefix shared/ui test && npm --prefix shared/ui run build
 
 # Windows Core (.NET)
-dotnet test windows/MoonFlow.Core.Tests/MoonFlow.Core.Tests.csproj
+dotnet test windows/WhisprGo.Core.Tests/WhisprGo.Core.Tests.csproj
 
 # Android React Native TypeScript check
 npm --prefix android run typecheck
@@ -110,14 +110,14 @@ npm --prefix android run typecheck
 ## Repository Layout
 
 ```text
-moonflow/
+whisprgo/
 ├── worker/                 # Cloudflare Worker (DeepSeek V4.1 Flash 1214, thinking off)
 ├── shared/ui/              # Minimal React + Vite UI hosted in Windows WebView2
 ├── windows/
 │   ├── moonshine-bridge/   # CMake C++ DLL wrapping Moonshine v2 static libs
-│   ├── MoonFlow.Core/      # Cross-platform .NET 8 pipeline, models, cleanup client
-│   ├── MoonFlow.Core.Tests/# xUnit test suite
-│   └── MoonFlow.App/       # WPF + WebView2 host, Ctrl+Win hook, overlay pill, tray
+│   ├── WhisprGo.Core/      # Cross-platform .NET 8 pipeline, models, cleanup client
+│   ├── WhisprGo.Core.Tests/# xUnit test suite
+│   └── WhisprGo.App/       # WPF + WebView2 host, Ctrl+Win hook, overlay pill, tray
 └── android/                # React Native app + Kotlin Moonshine v2 / Overlay / Accessibility
 ```
 

@@ -121,7 +121,7 @@ export async function handleRequest(request: Request, env: WorkerEnv): Promise<R
   if ((url.pathname === "/" || url.pathname === "/v1/health") && request.method === "GET") {
     return jsonResponse({
       ok: true,
-      service: "moonflow-cleanup",
+      service: "whisprgo-cleanup",
       model: CLEANUP_MODEL,
       reasoningEffort: CLEANUP_REASONING_EFFORT,
       authRequired: Boolean(env.CLEANUP_API_KEY?.trim()),

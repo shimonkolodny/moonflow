@@ -186,7 +186,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               <TextInput
                 value={settings.cleanupWorkerUrl}
                 onChangeText={text => onUpdateSettings({cleanupWorkerUrl: text})}
-                placeholder="https://moonflow-cleanup.example.workers.dev"
+                placeholder="https://whisprgo-cleanup.example.workers.dev"
                 placeholderTextColor={palette.inkSubtle}
                 autoCapitalize="none"
                 autoCorrect={false}

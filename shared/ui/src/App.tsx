@@ -79,7 +79,7 @@ export const App: React.FC = () => {
       <aside className="sidebar" aria-label="Primary navigation">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-name">Moonflow</span>
+          <span className="brand-name">WhisprGo</span>
         </div>
 
         <nav className="nav">

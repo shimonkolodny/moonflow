@@ -121,14 +121,14 @@ function safeParse(input: string): unknown {
 const DEFAULT_SETTINGS: AppSettings = {
   selectedModel: "small",
   cleanupEnabled: true,
-  cleanupWorkerUrl: "https://moonflow-cleanup.shimonkolodny.workers.dev",
+  cleanupWorkerUrl: "https://whisprgo-cleanup.shimonkolodny.workers.dev",
   cleanupApiKey: "",
   cleanupTone: "neutral",
   triggerMode: "hold",
   playChime: true,
   restoreClipboard: true,
   launchAtStartup: true,
-  dictionary: ["Moonflow", "Moonshine", "Cloudflare", "WebView2"],
+  dictionary: ["WhisprGo", "Moonshine", "Cloudflare", "WebView2"],
   theme: "system",
 };
 
@@ -149,8 +149,8 @@ function createPreviewHistory(): DictationEntry[] {
     {
       id: "demo-2",
       timestamp: new Date(now - 28 * 60_000).toISOString(),
-      rawText: "remember to run the cloudflare deploy after we merge the pull request for moonflow",
-      cleanedText: "Remember to run the Cloudflare deploy after we merge the pull request for Moonflow.",
+      rawText: "remember to run the cloudflare deploy after we merge the pull request for whisprgo",
+      cleanedText: "Remember to run the Cloudflare deploy after we merge the pull request for WhisprGo.",
       wasCleaned: true,
       model: "medium",
       durationMs: 3600,

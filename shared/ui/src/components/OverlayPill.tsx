@@ -40,7 +40,7 @@ export const OverlayPill: React.FC<OverlayPillProps> = ({
       type="button"
       className={`pill ${compact ? "pill-compact" : ""} pill-${phase}`}
       onClick={onClick}
-      aria-label={`Moonflow status: ${label}`}
+      aria-label={`WhisprGo status: ${label}`}
     >
       <span className={`pill-dot ${isListening ? "is-live" : ""} ${isError ? "is-err" : ""}`} />
       {isListening ? (

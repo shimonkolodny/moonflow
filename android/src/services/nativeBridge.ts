@@ -1,7 +1,7 @@
 import {NativeEventEmitter, NativeModules, PermissionsAndroid, Platform} from 'react-native';
 import type {AppSettings, AppSnapshot, HealthCheckResult, ModelTierId} from '../types';
 
-interface MoonflowNativeModule {
+interface WhisprGoNativeModule {
   getSnapshot(): Promise<AppSnapshot>;
   updateSettings(patchJson: string): Promise<AppSnapshot>;
   downloadModel(modelId: string): Promise<void>;
@@ -19,15 +19,15 @@ interface MoonflowNativeModule {
   removeListeners(count: number): void;
 }
 
-const native = NativeModules.MoonflowModule as MoonflowNativeModule | undefined;
+const native = NativeModules.WhisprGoModule as WhisprGoNativeModule | undefined;
 const emitter = native ? new NativeEventEmitter(native) : null;
 
-export const MoonflowBridge = {
+export const WhisprGoBridge = {
   subscribe(listener: (snapshot: AppSnapshot) => void): () => void {
     if (!emitter) {
       return () => undefined;
     }
-    const sub = emitter.addListener('MoonflowStateChanged', (snapshot: AppSnapshot) => {
+    const sub = emitter.addListener('WhisprGoStateChanged', (snapshot: AppSnapshot) => {
       listener(snapshot);
     });
     return () => sub.remove();
@@ -44,7 +44,7 @@ export const MoonflowBridge = {
       PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
       {
         title: 'Microphone access',
-        message: 'Moonflow records your speech locally with Moonshine v2 to dictate text.',
+        message: 'WhisprGo records your speech locally with Moonshine v2 to dictate text.',
         buttonPositive: 'Allow',
         buttonNegative: 'Cancel',
       },

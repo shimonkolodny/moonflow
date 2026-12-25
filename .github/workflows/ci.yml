@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: dotnet test windows/MoonFlow.Core.Tests/MoonFlow.Core.Tests.csproj --verbosity normal
+      - run: dotnet test windows/WhisprGo.Core.Tests/WhisprGo.Core.Tests.csproj --verbosity normal
 
   windows-app:
     name: Windows x64 Build (WPF + WebView2 + Moonshine v2)
@@ -80,11 +80,11 @@ jobs:
         run: |
           cmake -S windows/moonshine-bridge -B windows/moonshine-bridge/build -A x64
           cmake --build windows/moonshine-bridge/build --config Release
-      - name: Publish Moonflow Windows x64
-        run: dotnet publish windows/MoonFlow.App/MoonFlow.App.csproj -c Release -r win-x64 --self-contained false -o windows/dist
+      - name: Publish WhisprGo Windows x64
+        run: dotnet publish windows/WhisprGo.App/WhisprGo.App.csproj -c Release -r win-x64 --self-contained false -o windows/dist
       - uses: actions/upload-artifact@v4
         with:
-          name: moonflow-windows-x64
+          name: whisprgo-windows-x64
           path: windows/dist/
 
   android-js:
@@ -135,5 +135,5 @@ jobs:
           ./gradlew assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: moonflow-android-apk
+          name: whisprgo-android-apk
           path: android/android/app/build/outputs/apk/release/app-release.apk

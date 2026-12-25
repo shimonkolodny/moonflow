@@ -11,9 +11,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.moonflow"
+    namespace "com.whisprgo"
     defaultConfig {
-        applicationId "com.moonflow"
+        applicationId "com.whisprgo"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

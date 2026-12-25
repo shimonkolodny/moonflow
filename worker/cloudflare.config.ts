@@ -3,7 +3,7 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
-    name: "moonflow-cleanup",
+    name: "whisprgo-cleanup",
     entrypoint,
     compatibilityDate: "2026-12-25",
     compatibilityFlags: ["nodejs_compat"],

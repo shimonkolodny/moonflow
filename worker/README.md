@@ -1,4 +1,4 @@
-# Moonflow Cleanup Worker
+# WhisprGo Cleanup Worker
 
 Cloudflare Worker that post-processes raw Moonshine v2 dictation transcripts using **`@cf/deepseek-ai/deepseek-v4.1-flash-1214`** with **`reasoning_effort: "none"`** (thinking off) for fast, low-cost cleanup.
 
@@ -33,10 +33,10 @@ echo "CLEANUP_API_KEY=your-random-secret" > .dev.vars
 npx cf deploy --secrets-file .dev.vars
 
 # Option 2: update a single secret on an already-deployed Worker
-npx wrangler secret put CLEANUP_API_KEY --name moonflow-cleanup
+npx wrangler secret put CLEANUP_API_KEY --name whisprgo-cleanup
 ```
 
-Then paste the same key into Moonflow → **Settings → Cleanup API Key**.
+Then paste the same key into WhisprGo → **Settings → Cleanup API Key**.
 
 ## API
 
@@ -45,7 +45,7 @@ Then paste the same key into Moonflow → **Settings → Cleanup API Key**.
 ```json
 {
   "ok": true,
-  "service": "moonflow-cleanup",
+  "service": "whisprgo-cleanup",
   "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "reasoningEffort": "none",
   "authRequired": false
@@ -60,7 +60,7 @@ Request:
 {
   "text": "um let's ship it on tuesday sorry wednesday",
   "tone": "neutral",
-  "dictionary": ["Moonflow", "WebView2"],
+  "dictionary": ["WhisprGo", "WebView2"],
   "appContext": "Slack"
 }
 ```
