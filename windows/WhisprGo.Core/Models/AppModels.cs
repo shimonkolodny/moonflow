@@ -5,7 +5,7 @@ namespace WhisprGo.Core.Models;
 public sealed class AppSettings
 {
     [JsonPropertyName("selectedModel")]
-    public string SelectedModel { get; set; } = "small";
+    public string SelectedModel { get; set; } = "tiny";
 
     [JsonPropertyName("cleanupEnabled")]
     public bool CleanupEnabled { get; set; } = true;
@@ -75,7 +75,8 @@ public sealed record ModelStateDto(
     [property: JsonPropertyName("recommended")] bool Recommended,
     [property: JsonPropertyName("downloaded")] bool Downloaded,
     [property: JsonPropertyName("downloadProgress")] double DownloadProgress,
-    [property: JsonPropertyName("isDownloading")] bool IsDownloading);
+    [property: JsonPropertyName("isDownloading")] bool IsDownloading,
+    [property: JsonPropertyName("bundled")] bool Bundled = false);
 
 public sealed record AppSnapshotDto(
     [property: JsonPropertyName("platform")] string Platform,

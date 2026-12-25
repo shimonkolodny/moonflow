@@ -30,6 +30,14 @@
     </Content>
   </ItemGroup>
 
+  <!-- Copy built-in Moonshine v2 tiny-streaming-en model if fetched -->
+  <ItemGroup Condition="Exists('BundledModels\tiny-streaming-en')">
+    <Content Include="BundledModels\tiny-streaming-en\**\*">
+      <Link>models\tiny-streaming-en\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <!-- Copy native Moonshine v2 bridge DLL + ONNX Runtime if built -->
   <ItemGroup Condition="Exists('..\moonshine-bridge\build\Release\moonshine_bridge.dll')">
     <None Include="..\moonshine-bridge\build\Release\moonshine_bridge.dll" CopyToOutputDirectory="PreserveNewest" />

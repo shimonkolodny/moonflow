@@ -17,6 +17,7 @@ export interface ModelOption {
   downloaded: boolean;
   downloadProgress: number; // 0..100
   isDownloading: boolean;
+  bundled?: boolean;
 }
 
 export interface AppSettings {

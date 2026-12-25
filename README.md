@@ -24,13 +24,13 @@ flowchart LR
 
 Switch anytime in **Settings**:
 
-| Accuracy Tier | Model | Archive Size | Best For |
+| Accuracy Tier | Model | Size | Availability |
 | --- | --- | --- | --- |
-| **Low (Tiny)** | `tiny-streaming-en` | 48.8 MB | Fastest response, lowest CPU & battery |
-| **Medium (Small)** *(Recommended)* | `small-streaming-en` | 157.1 MB | Great accuracy & speed balance |
-| **High (Medium)** | `medium-streaming-en` | 289.3 MB | Highest on-device accuracy |
+| **Low (Tiny)** | `tiny-streaming-en` | 48.8 MB | **Built in** (works immediately after install) |
+| **Medium (Small)** *(Recommended)* | `small-streaming-en` | 157.1 MB | Download in-app (Settings) |
+| **High (Medium)** | `medium-streaming-en` | 289.3 MB | Download in-app (Settings) |
 
-Models are downloaded on demand from `https://download.moonshine.ai/model/<model>/quantized/` directly onto your device.
+The **Low (Tiny)** model is bundled straight into the Windows package and Android APK so dictation works on first launch. Larger tiers download on demand from `https://download.moonshine.ai/model/<model>/quantized/` inside **Settings** and can be deleted anytime without affecting the built-in model.
 
 ## 1. Deploy the Cloudflare Cleanup Worker
 

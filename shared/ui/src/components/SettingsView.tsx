@@ -106,6 +106,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="model-title-row">
                       <span className="model-title">{model.accuracyLabel}</span>
                       <span className="model-size-tag">{model.sizeLabel}</span>
+                      {model.bundled && <span className="model-size-tag">Built-in</span>}
                       {model.recommended && <span className="model-rec">Recommended</span>}
                     </div>
                     <p className="model-summary">{model.summary}</p>
@@ -128,14 +129,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                             Use
                           </button>
                         )}
-                        <button
-                          type="button"
-                          className="icon-btn"
-                          aria-label={`Delete ${model.sizeLabel} model`}
-                          onClick={() => onDeleteModel(model.id)}
-                        >
-                          <TrashIcon />
-                        </button>
+                        {!model.bundled && (
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            aria-label={`Delete ${model.sizeLabel} model`}
+                            onClick={() => onDeleteModel(model.id)}
+                          >
+                            <TrashIcon />
+                          </button>
+                        )}
                       </>
                     ) : (
                       <button

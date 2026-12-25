@@ -80,6 +80,15 @@ jobs:
         run: |
           cmake -S windows/moonshine-bridge -B windows/moonshine-bridge/build -A x64
           cmake --build windows/moonshine-bridge/build --config Release
+      - name: Download built-in Tiny model
+        shell: pwsh
+        run: |
+          $TinyDir = "windows/WhisprGo.App/BundledModels/tiny-streaming-en"
+          New-Item -ItemType Directory -Force -Path $TinyDir | Out-Null
+          $Files = @("adapter.ort", "cross_kv.ort", "decoder_kv.ort", "encoder.ort", "frontend.ort", "streaming_config.json", "tokenizer.bin")
+          foreach ($f in $Files) {
+            Invoke-WebRequest -Uri "https://download.moonshine.ai/model/tiny-streaming-en/quantized/$f" -OutFile "$TinyDir/$f" -UserAgent "whisprgo-build/1.0"
+          }
       - name: Publish WhisprGo Windows x64
         run: dotnet publish windows/WhisprGo.App/WhisprGo.App.csproj -c Release -r win-x64 --self-contained false -o windows/dist
       - uses: actions/upload-artifact@v4
@@ -128,6 +137,8 @@ jobs:
           npm ci
           mkdir -p android/app/src/main/assets
           npm run bundle:android
+      - name: Download built-in Tiny model
+        run: bash scripts/download-tiny-model.sh android/android/app/src/main/assets/models
       - name: Build Android APK (release)
         working-directory: android/android
         run: |

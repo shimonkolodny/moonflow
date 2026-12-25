@@ -17,6 +17,17 @@ $BuildDir = Join-Path $PSScriptRoot "build"
 cmake -S $PSScriptRoot -B $BuildDir -A x64 -DMOONSHINE_SDK_DIR="$SdkDir"
 cmake --build $BuildDir --config Release
 
+Write-Host "Downloading built-in Moonshine v2 tiny-streaming-en model..."
+$TinyDir = Join-Path $Root "windows\WhisprGo.App\BundledModels\tiny-streaming-en"
+New-Item -ItemType Directory -Force -Path $TinyDir | Out-Null
+$TinyFiles = @("adapter.ort", "cross_kv.ort", "decoder_kv.ort", "encoder.ort", "frontend.ort", "streaming_config.json", "tokenizer.bin")
+foreach ($f in $TinyFiles) {
+  $dest = Join-Path $TinyDir $f
+  if (-not (Test-Path $dest)) {
+    Invoke-WebRequest -Uri "https://download.moonshine.ai/model/tiny-streaming-en/quantized/$f" -OutFile $dest -UserAgent "whisprgo-build/1.0"
+  }
+}
+
 Write-Host "Building shared React WebView2 UI..."
 Push-Location (Join-Path $Root "shared\ui")
 npm ci

@@ -191,6 +191,7 @@ class WhisprGoModule(private val reactContext: ReactApplicationContext) :
                     putString("summary", spec.summary)
                     putBoolean("recommended", spec.recommended)
                     putBoolean("downloaded", modelDownloader.isDownloaded(spec.id))
+                    putBoolean("bundled", modelDownloader.isBundled(spec.id))
                     putDouble("downloadProgress", modelDownloader.getProgress(spec.id))
                     putBoolean("isDownloading", modelDownloader.isDownloading(spec.id))
                 }

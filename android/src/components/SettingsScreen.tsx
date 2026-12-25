@@ -101,6 +101,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                         {model.sizeLabel}
                       </Text>
                     </View>
+                    {model.bundled && (
+                      <View style={[styles.tag, {backgroundColor: palette.surfaceMuted}]}>
+                        <Text style={[styles.tagText, {color: palette.inkMuted}]}>Built-in</Text>
+                      </View>
+                    )}
                     {model.recommended && (
                       <View style={[styles.tag, {backgroundColor: palette.accentSoft}]}>
                         <Text style={[styles.tagText, {color: palette.accent}]}>Best</Text>
@@ -125,9 +130,11 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                         <Text style={[styles.smallBtnText, {color: palette.ink}]}>Use</Text>
                       </Pressable>
                     )}
-                    <Pressable onPress={() => onDeleteModel(model.id)} style={styles.delBtn}>
-                      <Text style={[styles.delText, {color: palette.inkMuted}]}>Delete</Text>
-                    </Pressable>
+                    {!model.bundled && (
+                      <Pressable onPress={() => onDeleteModel(model.id)} style={styles.delBtn}>
+                        <Text style={[styles.delText, {color: palette.inkMuted}]}>Delete</Text>
+                      </Pressable>
+                    )}
                   </View>
                 ) : (
                   <Pressable

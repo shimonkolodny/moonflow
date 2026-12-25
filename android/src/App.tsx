@@ -24,7 +24,7 @@ const FALLBACK_SNAPSHOT: AppSnapshot = {
   overlayRunning: false,
   permissions: {microphone: false, overlay: false, accessibility: false},
   settings: {
-    selectedModel: 'small',
+    selectedModel: 'tiny',
     cleanupEnabled: true,
     cleanupWorkerUrl: 'https://whisprgo-cleanup.shimonkolodny.workers.dev',
     cleanupApiKey: '',
@@ -35,9 +35,10 @@ const FALLBACK_SNAPSHOT: AppSnapshot = {
   },
   models: MOONSHINE_MODELS.map(m => ({
     ...m,
-    downloaded: false,
-    downloadProgress: 0,
+    downloaded: m.id === 'tiny',
+    downloadProgress: m.id === 'tiny' ? 100 : 0,
     isDownloading: false,
+    bundled: m.id === 'tiny',
   })),
   history: [],
 };

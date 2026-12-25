@@ -248,7 +248,12 @@ class FloatingOverlayService : Service() {
 
         workerExecutor.execute {
             try {
-                engine.ensureLoaded(spec.id, modelDownloader.getModelDir(spec.id).absolutePath, spec.modelArch)
+                val modelDir = if (modelDownloader.isBundled(spec.id)) {
+                    modelDownloader.ensureExtracted(spec.id)
+                } else {
+                    modelDownloader.getModelDir(spec.id)
+                }
+                engine.ensureLoaded(spec.id, modelDir.absolutePath, spec.modelArch)
                 engine.beginSession()
                 recorder.start()
             } catch (ex: Exception) {

@@ -41,6 +41,9 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+    androidResources {
+        noCompress += ["ort", "bin", "json"]
+    }
 }
 
 dependencies {

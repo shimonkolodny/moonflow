@@ -69,7 +69,7 @@ object MoonshineCatalog {
 }
 
 data class WhisprGoSettings(
-    val selectedModel: String = "small",
+    val selectedModel: String = "tiny",
     val cleanupEnabled: Boolean = true,
     val cleanupWorkerUrl: String = "https://whisprgo-cleanup.shimonkolodny.workers.dev",
     val cleanupApiKey: String = "",
@@ -108,7 +108,7 @@ class SettingsRepository(context: Context) {
                 dict.addAll(listOf("WhisprGo", "Moonshine", "Cloudflare"))
             }
             WhisprGoSettings(
-                selectedModel = obj.optString("selectedModel", "small"),
+                selectedModel = obj.optString("selectedModel", "tiny"),
                 cleanupEnabled = obj.optBoolean("cleanupEnabled", true),
                 cleanupWorkerUrl = obj.optString("cleanupWorkerUrl", "https://whisprgo-cleanup.shimonkolodny.workers.dev"),
                 cleanupApiKey = obj.optString("cleanupApiKey", ""),

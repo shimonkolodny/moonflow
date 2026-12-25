@@ -6,15 +6,17 @@ namespace WhisprGo.Core.Services;
 public sealed class ModelManager
 {
     private readonly string _modelsRootDir;
+    private readonly string? _bundledModelsRootDir;
     private readonly HttpClient _http;
     private readonly ConcurrentDictionary<string, double> _progress = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, bool> _downloading = new(StringComparer.OrdinalIgnoreCase);
 
     public event Action? StateChanged;
 
-    public ModelManager(string modelsRootDir, HttpClient? httpClient = null)
+    public ModelManager(string modelsRootDir, HttpClient? httpClient = null, string? bundledModelsRootDir = null)
     {
         _modelsRootDir = modelsRootDir;
+        _bundledModelsRootDir = bundledModelsRootDir;
         Directory.CreateDirectory(_modelsRootDir);
         _http = httpClient ?? new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
     }
@@ -22,12 +24,37 @@ public sealed class ModelManager
     public string GetModelDirectory(string modelId)
     {
         var spec = MoonshineModels.FindById(modelId);
-        return Path.Combine(_modelsRootDir, spec.ModelName);
+        var userDir = Path.Combine(_modelsRootDir, spec.ModelName);
+        if (HasAllComponents(userDir))
+        {
+            return userDir;
+        }
+        if (_bundledModelsRootDir != null)
+        {
+            var bundledDir = Path.Combine(_bundledModelsRootDir, spec.ModelName);
+            if (HasAllComponents(bundledDir))
+            {
+                return bundledDir;
+            }
+        }
+        return userDir;
+    }
+
+    public bool IsBundled(string modelId)
+    {
+        if (_bundledModelsRootDir == null) return false;
+        var spec = MoonshineModels.FindById(modelId);
+        return HasAllComponents(Path.Combine(_bundledModelsRootDir, spec.ModelName));
     }
 
     public bool IsDownloaded(string modelId)
     {
-        var dir = GetModelDirectory(modelId);
+        var spec = MoonshineModels.FindById(modelId);
+        return HasAllComponents(Path.Combine(_modelsRootDir, spec.ModelName)) || IsBundled(modelId);
+    }
+
+    private static bool HasAllComponents(string dir)
+    {
         if (!Directory.Exists(dir)) return false;
         return MoonshineModels.StreamingComponents.All(file =>
         {
@@ -40,6 +67,7 @@ public sealed class ModelManager
     {
         return MoonshineModels.All.Select(spec =>
         {
+            var bundled = IsBundled(spec.Id);
             var downloaded = IsDownloaded(spec.Id);
             var isDownloading = _downloading.TryGetValue(spec.Id, out var active) && active;
             var pct = downloaded
@@ -56,7 +84,8 @@ public sealed class ModelManager
                 spec.Recommended,
                 downloaded,
                 pct,
-                isDownloading);
+                isDownloading,
+                bundled);
         }).ToList();
     }
 
@@ -129,10 +158,11 @@ public sealed class ModelManager
 
     public void Delete(string modelId)
     {
-        var dir = GetModelDirectory(modelId);
-        if (Directory.Exists(dir))
+        var spec = MoonshineModels.FindById(modelId);
+        var userDir = Path.Combine(_modelsRootDir, spec.ModelName);
+        if (Directory.Exists(userDir))
         {
-            Directory.Delete(dir, recursive: true);
+            Directory.Delete(userDir, recursive: true);
         }
         _progress[modelId] = 0;
         StateChanged?.Invoke();

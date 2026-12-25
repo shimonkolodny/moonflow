@@ -179,4 +179,36 @@ public sealed class PipelineAndServicesTests
             if (Directory.Exists(tmpDir)) Directory.Delete(tmpDir, recursive: true);
         }
     }
+
+    [Fact]
+    public void ModelManager_DetectsBundledModelAndProtectsFromDelete()
+    {
+        var userDir = Path.Combine(Path.GetTempPath(), $"whisprgo-user-{Guid.NewGuid():N}");
+        var bundledDir = Path.Combine(Path.GetTempPath(), $"whisprgo-bundled-{Guid.NewGuid():N}");
+        try
+        {
+            var tinyBundled = Path.Combine(bundledDir, "tiny-streaming-en");
+            Directory.CreateDirectory(tinyBundled);
+            foreach (var file in MoonshineModels.StreamingComponents)
+            {
+                File.WriteAllText(Path.Combine(tinyBundled, file), "stub");
+            }
+
+            var manager = new ModelManager(userDir, bundledModelsRootDir: bundledDir);
+            Assert.True(manager.IsBundled("tiny"));
+            Assert.True(manager.IsDownloaded("tiny"));
+            Assert.Equal(tinyBundled, manager.GetModelDirectory("tiny"));
+            Assert.False(manager.IsDownloaded("small"));
+
+            // Deleting built-in tiny must leave bundled files untouched
+            manager.Delete("tiny");
+            Assert.True(manager.IsBundled("tiny"));
+            Assert.True(manager.IsDownloaded("tiny"));
+        }
+        finally
+        {
+            if (Directory.Exists(userDir)) Directory.Delete(userDir, recursive: true);
+            if (Directory.Exists(bundledDir)) Directory.Delete(bundledDir, recursive: true);
+        }
+    }
 }

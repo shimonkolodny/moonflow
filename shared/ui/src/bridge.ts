@@ -119,7 +119,7 @@ function safeParse(input: string): unknown {
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
-  selectedModel: "small",
+  selectedModel: "tiny",
   cleanupEnabled: true,
   cleanupWorkerUrl: "https://whisprgo-cleanup.shimonkolodny.workers.dev",
   cleanupApiKey: "",
@@ -175,9 +175,10 @@ function createPreviewBridge(): NativeBridge {
     settings: { ...DEFAULT_SETTINGS },
     models: MOONSHINE_MODELS.map((m) => ({
       ...m,
-      downloaded: m.id === "small",
-      downloadProgress: m.id === "small" ? 100 : 0,
+      downloaded: m.id === "tiny",
+      downloadProgress: m.id === "tiny" ? 100 : 0,
       isDownloading: false,
+      bundled: m.id === "tiny",
     })),
     history: createPreviewHistory(),
   };

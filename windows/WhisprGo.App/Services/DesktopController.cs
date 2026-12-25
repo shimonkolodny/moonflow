@@ -37,7 +37,8 @@ public sealed class DesktopController : IDisposable
         _settings = _settingsStore.LoadSettings();
         _history = _settingsStore.LoadHistory();
 
-        _modelManager = new ModelManager(Path.Combine(dataRoot, "models"));
+        var bundledModelsDir = Path.Combine(AppContext.BaseDirectory, "models");
+        _modelManager = new ModelManager(Path.Combine(dataRoot, "models"), bundledModelsRootDir: bundledModelsDir);
         _modelManager.StateChanged += EmitSnapshot;
 
         _cleanupClient = new CleanupClient();

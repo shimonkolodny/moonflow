@@ -45,6 +45,10 @@ android/android/app/src/main/res/drawable-*
 !android/android/app/debug.keystore
 .metro-health-check*
 
+# Bundled models (fetched at build time into release packages)
+windows/WhisprGo.App/BundledModels/
+android/android/app/src/main/assets/models/
+
 # OS & Editors
 .DS_Store
 Thumbs.db
