@@ -71,7 +71,7 @@ object MoonshineCatalog {
 data class MoonflowSettings(
     val selectedModel: String = "small",
     val cleanupEnabled: Boolean = true,
-    val cleanupWorkerUrl: String = "",
+    val cleanupWorkerUrl: String = "https://moonflow-cleanup.shimonkolodny.workers.dev",
     val cleanupApiKey: String = "",
     val cleanupTone: String = "neutral",
     val triggerMode: String = "hold",
@@ -110,7 +110,7 @@ class SettingsRepository(context: Context) {
             MoonflowSettings(
                 selectedModel = obj.optString("selectedModel", "small"),
                 cleanupEnabled = obj.optBoolean("cleanupEnabled", true),
-                cleanupWorkerUrl = obj.optString("cleanupWorkerUrl", ""),
+                cleanupWorkerUrl = obj.optString("cleanupWorkerUrl", "https://moonflow-cleanup.shimonkolodny.workers.dev"),
                 cleanupApiKey = obj.optString("cleanupApiKey", ""),
                 cleanupTone = obj.optString("cleanupTone", "neutral"),
                 triggerMode = obj.optString("triggerMode", "hold"),

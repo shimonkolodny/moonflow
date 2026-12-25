@@ -103,3 +103,37 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run bundle:android
+
+  android-apk:
+    name: Android APK Build (Gradle + Moonshine v2)
+    runs-on: ubuntu-latest
+    needs: [android-js]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: android/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0 ndk;27.1.12297006"
+      - name: Install RN dependencies & bundle JS
+        working-directory: android
+        run: |
+          npm ci
+          mkdir -p android/app/src/main/assets
+          npm run bundle:android
+      - name: Build Android APK (release)
+        working-directory: android/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moonflow-android-apk
+          path: android/android/app/build/outputs/apk/release/app-release.apk

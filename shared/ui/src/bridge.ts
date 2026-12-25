@@ -121,7 +121,7 @@ function safeParse(input: string): unknown {
 const DEFAULT_SETTINGS: AppSettings = {
   selectedModel: "small",
   cleanupEnabled: true,
-  cleanupWorkerUrl: "",
+  cleanupWorkerUrl: "https://moonflow-cleanup.shimonkolodny.workers.dev",
   cleanupApiKey: "",
   cleanupTone: "neutral",
   triggerMode: "hold",

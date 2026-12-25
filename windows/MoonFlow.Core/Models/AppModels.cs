@@ -11,7 +11,7 @@ public sealed class AppSettings
     public bool CleanupEnabled { get; set; } = true;
 
     [JsonPropertyName("cleanupWorkerUrl")]
-    public string CleanupWorkerUrl { get; set; } = "";
+    public string CleanupWorkerUrl { get; set; } = "https://moonflow-cleanup.shimonkolodny.workers.dev";
 
     [JsonPropertyName("cleanupApiKey")]
     public string CleanupApiKey { get; set; } = "";

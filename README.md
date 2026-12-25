@@ -34,6 +34,8 @@ Models are downloaded on demand from `https://download.moonshine.ai/model/<model
 
 ## 1. Deploy the Cloudflare Cleanup Worker
 
+> **Live deployment:** `https://moonflow-cleanup.shimonkolodny.workers.dev` (pre-configured as the default URL in both the Windows and Android apps; editable in Settings).
+>
 > **Note:** `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires a **Workers Paid** plan or **prepaid AI Gateway credits**. If your Worker is unreachable or not configured, Moonflow safely falls back to the raw Moonshine v2 transcript.
 
 ```bash

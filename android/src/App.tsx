@@ -26,7 +26,7 @@ const FALLBACK_SNAPSHOT: AppSnapshot = {
   settings: {
     selectedModel: 'small',
     cleanupEnabled: true,
-    cleanupWorkerUrl: '',
+    cleanupWorkerUrl: 'https://moonflow-cleanup.shimonkolodny.workers.dev',
     cleanupApiKey: '',
     cleanupTone: 'neutral',
     triggerMode: 'hold',
