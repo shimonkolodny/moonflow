@@ -1,0 +1,2 @@
+-keep class ai.moonshine.voice.** { *; }
+-keep class com.moonflow.** { *; }

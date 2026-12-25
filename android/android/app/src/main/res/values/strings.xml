@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Moonflow</string>
+    <string name="accessibility_service_label">Moonflow Auto-Insert</string>
+    <string name="accessibility_service_description">Inserts finished, cleaned Moonflow dictation text into the text field you are currently typing in.</string>
+</resources>

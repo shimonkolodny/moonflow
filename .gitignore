@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare
+.cloudflare/
+.wrangler/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# .NET / Windows
+windows/**/bin/
+windows/**/obj/
+windows/**/*.user
+windows/moonshine-bridge/build/
+windows/moonshine-voice-windows-x86_64/
+*.tar.gz
+*.zip
+*.exe
+*.dll
+*.pdb
+
+# Android / React Native
+android/android/.gradle/
+android/android/app/build/
+android/android/build/
+android/android/local.properties
+android/android/.cxx/
+android/android/app/src/main/assets/index.android.bundle
+android/android/app/src/main/res/drawable-*
+*.apk
+*.aab
+*.keystore
+!android/android/app/debug.keystore
+.metro-health-check*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
