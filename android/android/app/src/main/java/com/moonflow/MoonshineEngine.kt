@@ -4,7 +4,7 @@ import ai.moonshine.voice.JNI
 import ai.moonshine.voice.TranscriberOption
 
 /**
- * Thin Kotlin wrapper over ai.moonshine.voice.JNI (ai.moonshine:moonshine-voice:0.0.45).
+ * Thin Kotlin wrapper over ai.moonshine.voice.JNI (ai.moonshine:moonshine-voice:0.0.52).
  * Streams audio silently in the background with ZERO live typing; finalizes transcript only on stop.
  */
 class MoonshineEngine {

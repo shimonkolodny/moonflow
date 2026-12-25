@@ -16,7 +16,7 @@ flowchart LR
 ## Features
 
 - **Windows app (`windows/`)**: React UI hosted in **WebView2** (.NET 8 WPF) + native `moonshine_bridge.dll`, global **`Ctrl + Win`** shortcut (with Start-menu suppression and hold/tap modes), always-on-top no-activate floating pill, system tray switcher, and clipboard-preserving `Ctrl + V` insertion.
-- **Android app (`android/`)**: **React Native** app + official **`ai.moonshine:moonshine-voice:0.0.45`** JNI engine, draggable Wispr-style **floating overlay bubble** (foreground mic service), and an **Accessibility auto-insert service** that drops finished text into any app.
+- **Android app (`android/`)**: **React Native** app + official **`ai.moonshine:moonshine-voice:0.0.52`** JNI engine, draggable Wispr-style **floating overlay bubble** (foreground mic service), and an **Accessibility auto-insert service** that drops finished text into any app.
 - **Cloudflare cleanup Worker (`worker/`)**: TypeScript Worker configured with `cf` (`cloudflare.config.ts`) running `@cf/deepseek-ai/deepseek-v4.1-flash-1214` with `reasoning_effort: "none"`, optional constant-time Bearer auth, bounded request sizes, privacy-safe structured logs (never logs transcript text), and Workers Logs + Traces enabled.
 - **Minimal UI**: Warm monochrome design with light/dark/system themes, searchable raw-vs-cleaned history, custom dictionary chips, and zero clutter.
 
@@ -74,7 +74,7 @@ Or download the `moonflow-windows-x64` artifact directly from GitHub Actions.
 
 ## 3. Build & Run on Android
 
-Requirements: Node.js 22+, JDK 17+, Android SDK 35, and an `arm64-v8a` device running **Android 15 (API 35+)** (required by `ai.moonshine:moonshine-voice:0.0.45`).
+Requirements: Node.js 22+, JDK 17+, Android SDK 35, and an `arm64-v8a` device running **Android 15 (API 35+)** (required by `ai.moonshine:moonshine-voice:0.0.52`).
 
 ```bash
 cd android
